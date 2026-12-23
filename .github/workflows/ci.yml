@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20, 22]
+        node: [22, 24]
 
     steps:
       - name: Clone repository
@@ -25,7 +25,19 @@ jobs:
           node-version: "${{ matrix.node }}"
 
       - name: Install npm dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Test
         run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify PurgeCSS
+        run: npm run css-purge
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
+
+      - name: Audit all dependencies
+        run: npm audit
