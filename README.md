@@ -103,6 +103,12 @@ When your repository is generated, you won't see anything in the Actions tab unt
 
 [Learn more about GitHub Actions](https://github.com/features/actions), [read the Actions docs](https://help.github.com/en/actions), or [browse the Actions Marketplace](https://github.com/marketplace/actions).
 
+## Install-script and dependency security policy
+
+- Lifecycle scripts are disabled by default via `.npmrc` (`ignore-scripts=true`), explicitly denied in `package.json` (`allowScripts`), and enforced in CI with `npm ci --ignore-scripts`.
+- Reviewed lockfile entries declaring install scripts: `@parcel/watcher@2.6.0` (optional native watcher via `sass`) and `fsevents@2.3.3` (optional macOS watcher via `nodemon`/`chokidar`). Both ship prebuilt binaries and do not need lifecycle scripts to run; `unrs-resolver` is absent from the lockfile.
+- `package.json` pins a version-scoped override (`nodemon@3.1.14` -> `minimatch@11.0.22`) so full-tree `npm audit` clears moderate advisories `GHSA-g3hv-75wg-m249` and `GHSA-c859-jr93-m5j4` until upstream `nodemon` updates its `minimatch` dependency.
+
 ## Copyright
 
 &copy; @mdo 2020 and licensed MIT.
