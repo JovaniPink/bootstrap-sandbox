@@ -8,9 +8,7 @@
 
 ## About
 
-`bootstrap-npm-starter` is a GitHub template repository for creating new Bootstrap-powered npm projects, maintained by Bootstrap co-author @mdo. You can also use it as your own Bootstrap prototyping sandbox. It's built with Bootstrap v5 and current Node.js tooling.
-
-[![Build Status](https://github.com/twbs/bootstrap-npm-starter/workflows/CI/badge.svg)](https://github.com/twbs/bootstrap-npm-starter/actions)
+`bootstrap-npm-starter` is the upstream GitHub template repository for creating new Bootstrap-powered npm projects, maintained by Bootstrap co-author @mdo. This repository (`JovaniPink/bootstrap-sandbox`) is a personal Bootstrap v5 prototyping sandbox derived from it and built with current Node.js tooling.
 
 ## Repo template
 
@@ -26,18 +24,20 @@ Setup as a starter template, you can easily generate a new GitHub repository. Fr
 
 ## Usage
 
-Be sure to have [Node.js](https://nodejs.org/) installed before proceeding.
+Requires [Node.js](https://nodejs.org/) `>=22.12.0` (verified on Node.js 22 and 24 in `.github/workflows/ci.yml`).
 
 ```shell
 # Clone the repo
-git clone https://github.com/twbs/bootstrap-npm-starter
-cd bootstrap-npm-starter
+git clone https://github.com/JovaniPink/bootstrap-sandbox.git
+cd bootstrap-sandbox
 
-# Install dependencies
-npm i
+# Install locked dependencies without running install scripts
+npm ci --ignore-scripts
 
-# Compile Sass
-npm run css-compile
+# Build and verify CSS
+npm test
+npm run build
+npm run css-purge
 
 # Watch Sass for changes (uses nodemon)
 npm run watch
@@ -52,10 +52,12 @@ Open <http://localhost:3000> to see the page in action.
 
 ## Scripts
 
-The following npm scripts are available to you in this starter repo. With the exception of `npm start`, the remaining scripts can be run from your command line with `npm run scriptName`.
+The following npm scripts are available in `package.json`. With the exception of `npm test`, run each script from the command line with `npm run <scriptName>`.
 
 | Script | Description |
 | --- | --- |
+| `build` | Runs `npm run css` to compile and autoprefix `scss/starter.scss` |
+| `test` | Runs `npm run css` as the repository build/test gate |
 | `server` | Starts a local server (<http://localhost:3000>) for development |
 | `watch` | Automatically recompiles CSS as it watches the `scss` directory for changes |
 | `css` | Runs `css-compile` and `css-prefix` |
@@ -88,20 +90,25 @@ We've included a single npm script that runs PurgeCSS against our single `index.
 To purge your CSS, run `npm run css-purge` from the command line. This executes the following:
 
 ```shell
-npm purgecss --css assets/css/starter.css --content index.html --output assets/css/
+purgecss --css assets/css/starter.css --content index.html --output assets/css/
 ```
 
 PurgeCSS is a PostCSS plugin and [can be configured](https://purgecss.com/configuration.html) to your exact needs with a little extra effort, including additional [command line options](https://purgecss.com/CLI.html).
 
-## Actions CI
+## Verification and CI
 
-We've included some simple GitHub Actions in this template repo. When you generate your new project from here, you'll have the same tests that run whenever a pull request is created. We've included Actions for the following:
+`.github/workflows/ci.yml` defines the repository verification matrix on Node.js `22` and `24`:
 
-- Stylelint for your CSS
+```shell
+npm ci --ignore-scripts
+npm test
+npm run build
+npm run css-purge
+npm audit --omit=dev
+npm audit
+```
 
-When your repository is generated, you won't see anything in the Actions tab until you create a new pull request. You can customize these Actions, add new ones, or remove them outright if you wish.
-
-[Learn more about GitHub Actions](https://github.com/features/actions), [read the Actions docs](https://help.github.com/en/actions), or [browse the Actions Marketplace](https://github.com/marketplace/actions).
+Under the workspace local-first verification policy, running this exact sequence locally on Node.js 22 and 24 in a clean checkout is the canonical verification gate when hosted GitHub Actions runs are intentionally unspent.
 
 ## Install-script and dependency security policy
 
