@@ -21,11 +21,11 @@
     "build": "npm run css",
     "css-compile": "sass --load-path=node_modules --quiet-deps --style=compressed --source-map scss:assets/css",
     "css-prefix": "postcss --replace assets/css/starter.css --use autoprefixer --map",
-    "css-purge": "purgecss --css assets/css/starter.css --content index.html --output assets/css/",
+    "css-purge": "purgecss --css assets/css/starter.css --content index.html --output assets/css/ --safelist show modal-backdrop modal-static",
     "css": "npm run css-compile && npm run css-prefix",
     "server": "serve --listen 3000",
     "watch": "nodemon -e html,scss -x \"npm run css\"",
-    "test": "npm run css"
+    "test": "npm run css && node --test"
   },
   "keywords": [
     "bootstrap",
